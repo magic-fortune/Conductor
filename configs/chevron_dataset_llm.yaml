@@ -1,0 +1,35 @@
+datasets:
+  output_dir: data/chevron
+  acquisition_mode: hardware_qibocal
+  clean_output: false
+  pair: [0, 2]
+  hardware:
+    processor: 16-qubit flux-tunable transmon superconducting processor with tunable couplers
+    platform_name: conductor_hardware
+    source_dir:
+  regimes:
+    no_noise: 12
+    readout_noise: 14
+    amplitude_perturbation: 14
+    timing_jitter: 14
+llm:
+  enabled: true
+  api_url: https://api.openai.com/v1/responses
+  api_key_env: OPENAI_API_KEY
+  model: gpt-5.2
+  temperature: 0.10
+  max_output_tokens: 900
+  timeout_s: 45.0
+  max_retries: 2
+  retry_backoff_s: 1.0
+  chevron_closed_loop:
+    enabled: true
+    prompt_path: llm/prompts/chevron/agent_prompt.txt
+    max_rounds: 4
+    patience: 2
+    min_improve: 0.0015
+    round_candidate_topk: 18
+    global_candidate_topk: 56
+    shortlist_size: 14
+    local_amp_span_ratio: 0.46
+    local_dur_span_ratio: 0.46

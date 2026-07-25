@@ -1,0 +1,25 @@
+datasets:
+  output_dir: data/flux
+  acquisition_mode: hardware_qibocal
+  clean_output: false
+  target_qubit: 2
+  flux_qubit: 0
+  hardware:
+    processor: 16-qubit flux-tunable transmon superconducting processor with tunable couplers
+    platform_name: conductor_hardware
+    source_dir:
+  regimes:
+    no_noise: 10
+    readout_noise: 10
+    bias_jitter: 10
+    frequency_jitter: 10
+llm:
+  enabled: true
+  api_url: https://api.openai.com/v1/responses
+  api_key_env: OPENAI_API_KEY
+  model: gpt-5.2
+  temperature: 0.05
+  max_output_tokens: 900
+  timeout_s: 45.0
+  max_retries: 2
+  retry_backoff_s: 1.0
